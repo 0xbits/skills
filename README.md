@@ -1,51 +1,58 @@
-# Bits Skills
+# Skills
 
-A collection of AI agent skills for web3, social, and API integrations.
+Portable AI agent skills for web3 and social APIs.
 
-Compatible with Claude Code, OpenClaw, Codex, Cursor, GitHub Copilot, and other AgentSkills-compatible agents.
-
-## Installation
-
-### OpenClaw / ClawHub
-```bash
-clawhub install bits-skills/etherscan
-clawhub install bits-skills/x-api
-```
-
-### Manual
-Copy the skill folder to your agent's skills directory:
-- Claude Code: `~/.claude/skills/`
-- OpenClaw: `~/.openclaw/skills/`
-- Codex: `~/.codex/skills/`
-- GitHub Copilot: `~/.copilot/skills/`
+Compatible with [Claude Code](https://docs.anthropic.com/claude/docs/claude-code), [OpenClaw](https://openclaw.dev), Codex, Cursor, GitHub Copilot, and other [AgentSkills](https://agentskills.io)-compatible agents.
 
 ## Skills
 
-| Skill | Description | API Key Required |
-|-------|-------------|------------------|
-| [etherscan](./etherscan) | Query contract ABIs and source code across 60+ EVM chains | `ETHERSCAN_API_KEY` |
-| [x-api](./x-api) | Fetch tweets, user profiles, timelines, and search X/Twitter | `X_BEARER_TOKEN` |
+| Skill | Description | Env Var |
+|-------|-------------|---------|
+| [etherscan](./etherscan) | Contract ABIs & source code across 60+ EVM chains | `ETHERSCAN_API_KEY` |
+| [x-api](./x-api) | Tweets, profiles, timelines, search on X/Twitter | `X_BEARER_TOKEN` |
+
+## Installation
+
+### Manual
+
+Copy the skill folder to your agent's skills directory:
+
+```bash
+# Claude Code
+cp -r etherscan ~/.claude/skills/
+
+# OpenClaw
+cp -r etherscan ~/.openclaw/skills/
+```
+
+### Via Git
+
+```bash
+git clone https://github.com/0xbits/skills.git
+# Then copy or symlink desired skills
+```
 
 ## API Keys
 
-Each skill requires its own API key set as an environment variable.
-
 ### Etherscan
+
 1. Go to https://etherscan.io/myapikey
 2. Create a free API key
-3. Set `ETHERSCAN_API_KEY` in your environment
+3. `export ETHERSCAN_API_KEY=your_key`
 
 ### X/Twitter
+
 1. Go to https://developer.x.com/en/portal/dashboard
-2. Create an app and get Bearer Token
-3. Set `X_BEARER_TOKEN` in your environment
+2. Create an app → get Bearer Token
+3. `export X_BEARER_TOKEN=your_token`
 
 ## Contributing
 
-PRs welcome! Each skill should:
+PRs welcome. Each skill should:
+
 - Follow [AgentSkills spec](https://agentskills.io/specification)
-- Include clear API key documentation
-- Support relevant pagination where applicable
+- Have clear API key documentation
+- Include working examples
 
 ## License
 
